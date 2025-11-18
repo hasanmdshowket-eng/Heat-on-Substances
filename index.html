@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heat & Matter: An Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 
+... existing code ... -->
+    -->
+
+    <style>
+        body {
+            font-family: 'Noto Serif', serif;
+            background-color: #f3f4f6;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .formula-box {
+            background-color: #eef6ff;
+            border: 1px solid #007BFF;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #003E9B;
+            text-align: center;
+        }
+        .big-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #0056D6;
+        }
+        .big-number-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #007BFF;
+            margin-top: 4px;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 24px;
+            height: 100%;
+        }
+        .arrow {
+            font-size: 1.5rem;
+            line-height: 1;
+            color: #007BFF;
+        }
+        .process-box {
+            background-color: #eef6ff;
+            border-radius: 8px;
+            padding: 12px 16px;
+            text-align: center;
+            font-weight: 600;
+            color: #003E9B;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .process-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #0056D6;
+            margin-top: 4px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <main class="max-w-6xl mx-auto p-4 sm:p-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4" style="color: #003E9B;">Heat & Matter</h1>
+            <p class="text-xl md:text-2xl font-light" style="color: #0056D6;">Understanding How Energy Shapes Our World</p>
+        </header>
+
+        <section class="card mb-8">
+            <p class="text-lg leading-relaxed">
+                When we add heat to a substance, what happens? The answer is one of two things: its temperature changes, or its state changes. This infographic explores these two fundamental processes: **Specific Heat Capacity**, which governs temperature change, and **Specific Latent Heat**, which governs changes in state (like melting or boiling).
+            </p>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <section class="card md:col-span-2">
+                <h2 class="text-3xl font-bold mb-4" style="color: #0056D6;">Part 1: Specific Heat Capacity (c)</h2>
+                <p class="text-base mb-6">
+                    This value tells us how much heat energy (in Joules) is needed to raise the temperature of 1 kg of a substance by 1°C (or 1 Kelvin). A **low** value means it heats up and cools down quickly. A **high** value means it resists temperature changes.
+                </p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="flex flex-col items-center justify-center text-center">
+                        <span class="big-number">4,186</span>
+                        <span class="big-number-label">J/kg·K</span>
+                        <p class="mt-2 font-medium">This is the specific heat capacity of water. It's one of the highest values, making water excellent for storing and transporting heat (like in a radiator or the ocean).</p>
+                    </div>
+                    <div class="flex flex-col items-center justify-center">
+                        <p class="font-semibold text-lg mb-3 text-center" style="color: #0056D6;">The Formula for Temperature Change</p>
+                        <div class="formula-box w-full">
+                            Q = mcΔT
+                        </div>
+                        <ul class="mt-4 space-y-2 text-sm">
+                            <li><strong>Q</strong> = Heat Energy Gained/Lost (Joules)</li>
+                            <li><strong>m</strong> = Mass of the substance (kg)</li>
+                            <li><strong>c</strong> = Specific Heat Capacity (J/kg·K)</li>
+                            <li><strong>ΔT</strong> = Change in Temperature (°C or K)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h3 class="text-xl font-bold mb-4 text-center" style="color: #0056D6;">How Materials Compare</h3>
+                <p class="text-sm mb-4 text-center">
+                    This chart shows the vast difference in specific heat capacity for common substances. Notice how little energy it takes to heat metal compared to water.
+                </p>
+                <div class="chart-container h-80 sm:h-96">
+                    <canvas id="specificHeatChart"></canvas>
+                </div>
+            </section>
+
+            <section class="card">
+                <h3 class="text-xl font-bold mb-4 text-center" style="color: #0056D6;">Application: Land & Sea Breeze</h3>
+                <p class="text-sm mb-6 text-center">
+                    This daily cycle is a perfect example of specific heat capacity. Land (low 'c') heats and cools much faster than the sea (high 'c').
+                </p>
+                <div class="space-y-4">
+                    <div class="p-4 rounded-lg" style="background-color: #eef6ff;">
+                        <h4 class="font-bold text-lg text-center" style="color: #0056D6;">Day Time ☀️</h4>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="process-box text-sm">Land (Heats Fast)<br><strong>Hot</strong></span>
+                            <span class="arrow">←</span>
+                            <span class="text-center font-medium text-sm">Cool Air<br>(Sea Breeze)</span>
+                            <span class="arrow">←</span>
+                            <span class="process-box text-sm">Sea (Heats Slow)<br><strong>Cool</strong></span>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-lg" style="background-color: #e0e7ff;">
+                        <h4 class="font-bold text-lg text-center" style="color: #003E9B;">Night Time 🌙</h4>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="process-box text-sm">Land (Cools Fast)<br><strong>Cool</strong></span>
+                            <span class="arrow">→</span>
+                            <span class="text-center font-medium text-sm">Cool Air<br>(Land Breeze)</span>
+                            <span class="arrow">→</span>
+                            <span class="process-box text-sm">Sea (Cools Slow)<br><strong>Warm</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card md:col-span-2">
+                <h2 class="text-3xl font-bold mb-4" style="color: #0056D6;">Part 2: Specific Latent Heat (L)</h2>
+                <p class="text-base mb-6">
+                    This is the "hidden" heat. It's the large amount of energy required to change the state of 1 kg of a substance (e.g., solid to liquid) *without changing its temperature at all*.
+                </p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="flex flex-col items-center justify-center">
+                        <p class="font-semibold text-lg mb-3 text-center" style="color: #0056D6;">The Formula for State Change</p>
+                        <div class="formula-box w-full">
+                            Q = mL
+                        </div>
+                        <ul class="mt-4 space-y-2 text-sm">
+                            <li><strong>Q</strong> = Heat Energy Gained/Lost (Joules)</li>
+                            <li><strong>m</strong> = Mass of the substance (kg)</li>
+                            <li><strong>L</strong> = Specific Latent Heat (J/kg)</li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-col items-center justify-center">
+                        <p class="font-semibold text-lg mb-3 text-center" style="color: #0056D6;">Transitions of Matter</p>
+                        <div class="flex flex-col space-y-2 w-full max-w-sm">
+                            <div class="process-box">Solid (Ice)</div>
+                            <div class="flex justify-around">
+                                <span class="arrow">↓</span>
+                                <span class="arrow">↑</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="process-label">Melting<br>(+ Heat)</span>
+                                <span class="process-label">Freezing<br>(- Heat)</span>
+                            </div>
+                            <div class="process-box">Liquid (Water)</div>
+                            <div class="flex justify-around">
+                                <span class="arrow">↓</span>
+                                <span class="arrow">↑</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="process-label">Boiling<br>(+ Heat)</span>
+                                <span class="process-label">Condensation<br>(- Heat)</span>
+                            </div>
+                            <div class="process-box">Gas (Vapor)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h3 class="text-xl font-bold mb-4 text-center" style="color: #0056D6;">Energy of State Change (Water)</h3>
+                <p class="text-sm mb-4 text-center">
+                    This chart compares the energy needed to melt 1kg of ice (Latent Heat of Fusion) vs. boil 1kg of water (Latent Heat of Vaporization).
+                </p>
+                <div class="chart-container h-80 sm:h-96">
+                    <canvas id="latentHeatChart"></canvas>
+                </div>
+            </section>
+
+            <section class="card">
+                <h3 class="text-xl font-bold mb-4 text-center" style="color: #0056D6;">Application: Steaming Food</h3>
+                <p class="text-base leading-relaxed">
+                    Why is steaming so effective? The chart next to this shows the answer.
+                    <br><br>
+                    It takes a massive **2,300,000 Joules** to turn 1 kg of water into steam. When that steam hits cooler food, it condenses back into water, releasing that *entire* payload of "latent heat" directly onto the food. This is far more energy than just washing it with hot water, allowing it to cook quickly and efficiently.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const chartColors = {
+            blue: '#007BFF',
+            blueLight: '#419BFF',
+            blueDark: '#0056D6',
+            gray: '#cbd5e1'
+        };
+
+        function wrapLabel(str, maxWidth = 16) {
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length > maxWidth && currentLine.length > 0) {
+                    lines.push(currentLine);
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            }
+            if (currentLine.length > 0) {
+                lines.push(currentLine);
+            }
+            return lines;
+        }
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        };
+
+        const chartOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    },
+                    backgroundColor: '#003E9B',
+                    titleFont: { size: 14, weight: 'bold' },
+                    bodyFont: { size: 12 },
+                    padding: 12,
+                    cornerRadius: 6,
+                    displayColors: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: '#4b5563',
+                        font: {
+                            weight: '600'
+                        }
+                    },
+                    grid: {
+                        color: '#e5e7eb'
+                    }
+                },
+                x: {
+                    ticks: {
+                        color: '#0056D6',
+                        font: {
+                            weight: '700'
+                        }
+                    },
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const ctx1 = document.getElementById('specificHeatChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['Water', 'Soil (Land)', 'Iron (Metal)'],
+                    datasets: [{
+                        label: 'Specific Heat Capacity (J/kg·K)',
+                        data: [4186, 900, 450],
+                        backgroundColor: [chartColors.blue, chartColors.blueLight, chartColors.gray],
+                        borderColor: [chartColors.blueDark, chartColors.blue, chartColors.gray],
+                        borderWidth: 2,
+                        borderRadius: 6
+                    }]
+                },
+                options: chartOptions
+            });
+
+            const ctx2 = document.getElementById('latentHeatChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        wrapLabel('Heat to Melt (Fusion)'), 
+                        wrapLabel('Heat to Boil (Vaporization)')
+                    ],
+                    datasets: [{
+                        label: 'Latent Heat (J/kg)',
+                        data: [333000, 2300000],
+                        backgroundColor: [chartColors.blueLight, chartColors.blueDark],
+                        borderColor: [chartColors.blue, chartColors.blueDark],
+                        borderWidth: 2,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    ...chartOptions,
+                    scales: {
+                        ...chartOptions.scales,
+                        y: {
+                            ...chartOptions.scales.y,
+                            ticks: {
+                                ...chartOptions.scales.y.ticks,
+                                callback: function(value) {
+                                    return value / 1000 + 'k J';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
